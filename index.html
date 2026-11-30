@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Senior / Lead Unity Developer. Mobile games with 50M+ and 500K+ downloads: shipped titles, skills and experience.">
+<meta property="og:title" content="Bohdan Lotysh | Senior / Lead Unity Developer">
+<meta property="og:description" content="Senior / Lead Unity Developer. Mobile games with 50M+ and 500K+ downloads: shipped titles, skills and experience.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<title>Bohdan Lotysh | Senior / Lead Unity Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  /* Layout: one left-aligned column; each shipped game reads like a store listing (title, role, stat row, what I built). */
+  :root {
+    --bg: #eef1f6;
+    --surface: #ffffff;
+    --ink: #121a2b;
+    --muted: #586377;
+    --line: #d5dbe6;
+    --accent: #d93a1f;
+    --accent-ink: #ffffff;
+    --rate: #0b7f81;
+    --chip: #e4e9f1;
+    --font-display: "Unbounded", "Arial Black", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-data: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d121b; --surface: #161d2a; --ink: #e9edf4; --muted: #97a3b7; --line: #2a3446;
+      --accent: #ff6b4f; --accent-ink: #14100e; --rate: #45c6c4; --chip: #222b3b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d121b; --surface: #161d2a; --ink: #e9edf4; --muted: #97a3b7; --line: #2a3446;
+    --accent: #ff6b4f; --accent-ink: #14100e; --rate: #45c6c4; --chip: #222b3b;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding-block: 3rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6.2vw, 3.4rem); line-height: 1.08; letter-spacing: -0.01em; }
+  h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.01em; }
+  h3 { font-family: var(--font-body); font-weight: 600; font-size: 1.3rem; line-height: 1.25; }
+  p { margin: 0; }
+  .label {
+    font-family: var(--font-data); font-size: 0.74rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* Hero */
+  .hero { display: flex; flex-direction: column; gap: 1.25rem; }
+  .hero .role { font-size: 1.15rem; font-weight: 500; }
+  .hero .role b { color: var(--accent); font-weight: 600; }
+  .hero .pitch { max-width: 62ch; color: var(--muted); }
+  .contacts { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .contact {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid var(--line); background: var(--surface);
+    padding: 0.5rem 0.8rem; border-radius: 6px;
+    font-family: var(--font-data); font-size: 0.85rem; min-width: 0;
+  }
+  .contact span { overflow-wrap: anywhere; user-select: all; }
+  .contact a { text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .copy {
+    font: inherit; font-size: 0.74rem; cursor: pointer;
+    border: 0; border-radius: 4px; padding: 0.2rem 0.5rem;
+    background: var(--chip); color: var(--ink);
+  }
+  .copy:hover { background: var(--accent); color: var(--accent-ink); }
+
+  /* Numbers strip */
+  .numbers {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+  }
+  .numbers div { padding: 1.1rem 1rem 1.1rem 0; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .numbers strong {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 4.4vw, 2.2rem);
+    line-height: 1.1; font-variant-numeric: tabular-nums;
+  }
+  .numbers span { color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+  @media (max-width: 620px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  section { display: flex; flex-direction: column; gap: 1.25rem; }
+  .section-head { display: flex; flex-direction: column; gap: 0.3rem; }
+  .section-head p { color: var(--muted); max-width: 62ch; }
+
+  /* Game listings */
+  .game {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1.5rem; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 1.25rem;
+  }
+  .tile {
+    width: 64px; height: 64px; border-radius: 14px;
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+    background: var(--ink); color: var(--bg);
+  }
+  .tile.hot { background: var(--accent); color: var(--accent-ink); }
+  .tile.cool { background: var(--rate); color: var(--surface); }
+  .game-body { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+  .game-title { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; font-family: var(--font-data); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+  .stats b { font-weight: 500; color: var(--ink); }
+  .stats span { color: var(--muted); }
+  .stats .rating b { color: var(--rate); }
+  .game ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; max-width: 66ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chips span { font-family: var(--font-data); font-size: 0.76rem; background: var(--chip); padding: 0.2rem 0.55rem; border-radius: 4px; }
+  .store {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 0.45rem;
+    font-weight: 600; font-size: 0.92rem; text-decoration: none;
+    background: var(--ink); color: var(--bg); padding: 0.55rem 0.95rem; border-radius: 6px;
+  }
+  .store:hover { background: var(--accent); color: var(--accent-ink); }
+  @media (max-width: 520px) {
+    .game { grid-template-columns: minmax(0, 1fr); padding: 1.15rem; }
+    .tile { width: 52px; height: 52px; border-radius: 12px; font-size: 1rem; }
+  }
+
+  /* Prototype list */
+  .protos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .protos li { border-bottom: 1px solid var(--line); }
+  .protos a {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: baseline;
+    padding: 0.8rem 0; text-decoration: none;
+  }
+  .protos a:hover .name { color: var(--accent); }
+  .protos .name { font-weight: 600; }
+  .protos .genre, .protos .go { font-family: var(--font-data); font-size: 0.78rem; color: var(--muted); }
+  .protos .mon { color: var(--rate); }
+  @media (max-width: 520px) { .protos a { grid-template-columns: minmax(0, 1fr) auto; } .protos .go { display: none; } }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+  .skills div { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  .skills p { color: var(--muted); }
+  @media (max-width: 620px) { .skills { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .timeline li {
+    display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1rem;
+    padding: 0.85rem 0; border-top: 1px solid var(--line);
+  }
+  .timeline li:last-child { border-bottom: 1px solid var(--line); }
+  .timeline time { font-family: var(--font-data); font-size: 0.82rem; color: var(--muted); padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
+  .timeline b { font-weight: 600; }
+  .timeline span { color: var(--muted); }
+  @media (max-width: 620px) { .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } }
+
+  footer { display: flex; flex-direction: column; gap: 0.9rem; border-top: 2px solid var(--ink); padding-top: 1.5rem; }
+  footer p { color: var(--muted); max-width: 62ch; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="label">Unity · C# · Mobile games · Valencia, Spain</span>
+    <h1>Bohdan Lotysh</h1>
+    <p class="role"><b>Senior / Lead Unity Developer.</b> I build mobile games and lead the teams that ship them.</p>
+    <p class="pitch">7+ years in commercial game development, nearly 5 of them leading teams of 2 to 4 developers. I work hands-on: game architecture, networked gameplay, and performance on old Android phones.</p>
+    <div class="contacts">
+      <div class="contact"><span id="email">lotbod@gmail.com</span><button class="copy" type="button" id="copy-email" data-copy="email">Copy</button></div>
+      <div class="contact"><a href="https://www.linkedin.com/in/boglot" target="_blank" rel="noopener">linkedin.com/in/boglot ↗</a></div>
+      <div class="contact"><a href="https://play.google.com/store/apps/dev?id=6783491616783150175" target="_blank" rel="noopener">Games on Google Play ↗</a></div>
+    </div>
+  </header>
+
+  <div class="numbers" aria-label="Career in numbers">
+    <div><strong>50M+</strong><span>downloads of Dark Riddle, where I built core systems</span></div>
+    <div><strong>500K+</strong><span>downloads of GG Skin, which I led and built</span></div>
+    <div><strong>11</strong><span>titles released on Google Play at BRAZY</span></div>
+    <div><strong>2–4 wk</strong><span>from concept to store release for a prototype</span></div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>Shipped games</h2>
+      <p>Download counts and ratings are from Google Play, as of November 2026.</p>
+    </div>
+
+    <article class="game">
+      <div class="tile hot" aria-hidden="true">GG</div>
+      <div class="game-body">
+        <div class="game-title">
+          <span class="label">BRAZY · Lead Unity Developer · 2023 – now</span>
+          <h3>GG Skin: Case Battle Simulator</h3>
+        </div>
+        <div class="stats">
+          <span><b>500K+</b> downloads</span>
+          <span class="rating"><b>4.5 ★</b> from 13K reviews</span>
+          <span><b>Live</b> · online battles · in-app purchases</span>
+        </div>
+        <ul>
+          <li>Led development with a team of 4 and owned the client architecture.</li>
+          <li>Built the core systems myself: gameplay, case opening, skin inventory.</li>
+          <li>Built real-time online battles on Photon and a persistent socket connection, with HTTP API integration to the game backend.</li>
+          <li>Held a stable 60 FPS on most older Android devices and kept the build under 100 MB.</li>
+        </ul>
+        <div class="chips"><span>Unity</span><span>C#</span><span>Zenject</span><span>Photon</span><span>Sockets</span><span>HTTP API</span><span>IAP</span></div>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.BrazzyGG.GGCases" target="_blank" rel="noopener">View on Google Play ↗</a>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="tile" aria-hidden="true">DR</div>
+      <div class="game-body">
+        <div class="game-title">
+          <span class="label">PagaGroup · Unity Developer · 2020 – 2021</span>
+          <h3>Dark Riddle</h3>
+        </div>
+        <div class="stats">
+          <span><b>50M+</b> downloads</span>
+          <span class="rating"><b>4.5 ★</b> from 267K reviews</span>
+          <span><b>3D</b> first-person action-adventure</span>
+        </div>
+        <ul>
+          <li>Built core game systems: gameplay mechanics, inventory, skins and loot boxes.</li>
+          <li>Optimized performance for mobile devices on a live product with regular content updates.</li>
+          <li>Worked in a large cross-functional team.</li>
+        </ul>
+        <div class="chips"><span>Unity</span><span>C#</span><span>3D</span><span>Mobile optimization</span><span>Live product</span></div>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.neighbors.darkriddle" target="_blank" rel="noopener">View on Google Play ↗</a>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="tile cool" aria-hidden="true">BV</div>
+      <div class="game-body">
+        <div class="game-title">
+          <span class="label">BRAZY · Lead Unity Developer · 2026</span>
+          <h3>Bead Vacuum – Idle Collection</h3>
+        </div>
+        <div class="stats">
+          <span><b>Idle</b> casual game</span>
+          <span><b>Ads</b> and in-app purchases</span>
+          <span><b>In live support</b> after market testing</span>
+        </div>
+        <ul>
+          <li>Started as one of ten market-test prototypes and moved into ongoing live support.</li>
+          <li>Built on the shared project architecture I designed for the team's prototypes.</li>
+        </ul>
+        <div class="chips"><span>Unity</span><span>C#</span><span>Zenject</span><span>Ads</span><span>IAP</span></div>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.brazy.beadvacuum" target="_blank" rel="noopener">View on Google Play ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Market-test prototypes, 2026</h2>
+      <p>Small casual games built and released at BRAZY to test ideas on real players. Each went from concept to Google Play in 2 to 4 weeks on a reusable architecture I designed.</p>
+    </div>
+    <ul class="protos">
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.ropeout" target="_blank" rel="noopener"><span class="name">Rope Out</span><span class="genre">Puzzle · <span class="mon">ads + IAP</span></span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.balanceit" target="_blank" rel="noopener"><span class="name">Balance It! Weight Sort Puzzle</span><span class="genre">Puzzle · <span class="mon">ads + IAP</span></span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.starcannons" target="_blank" rel="noopener"><span class="name">Star Cannons – Lines Defense</span><span class="genre">Arcade</span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.bubblevolley" target="_blank" rel="noopener"><span class="name">Bubble Volley: Match &amp; Launch</span><span class="genre">Casual</span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.letterbubbles" target="_blank" rel="noopener"><span class="name">Letter Bubbles: Find Words</span><span class="genre">Word</span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.tilecombomerge" target="_blank" rel="noopener"><span class="name">Tile Combo Merge</span><span class="genre">Puzzle</span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.popbloom" target="_blank" rel="noopener"><span class="name">Pop Bloom: Drop Tiles</span><span class="genre">Puzzle</span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.brazy.flowergram" target="_blank" rel="noopener"><span class="name">Flower Gram – Bloom Puzzle</span><span class="genre">Puzzle</span><span class="go">Google Play ↗</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.BrazyGG.bunnyout" target="_blank" rel="noopener"><span class="name">Bunny Out: Block Puzzle</span><span class="genre">Puzzle</span><span class="go">Google Play ↗</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>What I work with</h2></div>
+    <div class="skills">
+      <div><span class="label">Engine and language</span><p>Unity (2D and 3D), C#, .NET</p></div>
+      <div><span class="label">Architecture</span><p>Clean Architecture, dependency injection with Zenject and VContainer, UniTask, SOLID</p></div>
+      <div><span class="label">Performance</span><p>Unity Profiler, Memory Profiler, GC and allocation tuning, draw call batching, low-end Android devices</p></div>
+      <div><span class="label">Networking</span><p>Photon, persistent socket connections, HTTP and REST integration with backend services</p></div>
+      <div><span class="label">Mobile</span><p>iOS and Android releases, Addressables, Unity IAP, ad mediation, Firebase, analytics SDKs</p></div>
+      <div><span class="label">Team and tooling</span><p>Team leadership, code review, mentoring, technical interviews, Git, CI/CD with GitHub Actions and GitLab CI/CD</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Experience</h2></div>
+    <ol class="timeline">
+      <li><time>Aug 2023 – now</time><div><b>Lead Unity Developer</b> <span>· BRAZY · Remote</span></div></li>
+      <li><time>Jul 2021 – Feb 2023</time><div><b>Lead Unity Developer</b> <span>· Whimsy Games · Kyiv. Led client projects with teams of 2–3, mainly blockchain games.</span></div></li>
+      <li><time>May 2021 – Jul 2021</time><div><b>Unity Developer</b> <span>· Whimsy Games · Kyiv. Promoted to Lead within 3 months.</span></div></li>
+      <li><time>May 2020 – May 2021</time><div><b>Unity Developer</b> <span>· PagaGroup. Dark Riddle.</span></div></li>
+      <li><time>Mar 2019 – Sep 2019</time><div><b>Freelance Unity Developer</b> <span>· International clients, AR and VR applications for business.</span></div></li>
+      <li><time>Feb 2018 – Feb 2019</time><div><b>Unity Developer</b> <span>· Windstorm · Lviv. Hyper-casual mobile games.</span></div></li>
+    </ol>
+  </section>
+
+  <footer>
+    <h2>Get in touch</h2>
+    <p>Open to Senior and Lead Unity roles on mobile games, remote. English B2, Ukrainian native.</p>
+    <div class="contacts">
+      <div class="contact"><span id="email2">lotbod@gmail.com</span><button class="copy" type="button" id="copy-email2" data-copy="email2">Copy</button></div>
+      <div class="contact"><a href="https://www.linkedin.com/in/boglot" target="_blank" rel="noopener">linkedin.com/in/boglot ↗</a></div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.dataset.copy);
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      };
+      var selectText = function () {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = 'Selected';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      };
+      try {
+        navigator.clipboard.writeText(el.textContent).then(done, selectText);
+      } catch (e) {
+        selectText();
+      }
+    });
+  });
+</script>
+</body>
+</html>
